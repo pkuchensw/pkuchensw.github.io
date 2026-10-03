@@ -23,6 +23,8 @@ The layout uses a single content column with 17px body text and 16px publication
 
 Publications follow the biography directly, without a News section. The framed profile photograph is 248px square on desktop and aligns with the bottom of the introductory text; smaller screens use responsive photo sizes.
 
+The stylesheet URL in `index.html` includes a cache version to avoid serving old layouts after deployment. When `styles.css` changes, update `v` to the first 12 characters of its SHA-256 hash, using UTF-8 content with LF line endings.
+
 After changing the resume, rebuild the PDF and update the footer's last-updated date. All content and ordinary links remain usable without JavaScript; the theme button appears only when JavaScript is available. The supplied resume PDF predates the two September 2026 preprints; the homepage uses the verified arXiv metadata for these entries.
 
 To rebuild the PDF using an existing LaTeX installation, create `.preview`, run the following twice to resolve page references, and copy `.preview/cv.pdf` to `assets/Siwei-Chen-CV.pdf`:
@@ -40,6 +42,7 @@ pdflatex -interaction=nonstopmode -halt-on-error '-output-directory=.preview' cv
 - DARTS method figure: https://arxiv.org/html/2605.30859v1/method3.png
 - Beyond Sight method figure: https://arxiv.org/html/2411.16824v1/method.png
 - QLPO framework figure: author-supplied `framework.pdf`, rendered to PNG at 2400px wide.
+- QLPO paper and metadata: https://arxiv.org/abs/2607.21793
 - MemClaw-Bench framework figure: author-supplied `frame.png`, copied without modification.
 - Lucide icons: https://lucide.dev/ (ISC license, bundled in `assets/icons/LICENSE`).
 - Design references: https://knightnemo.github.io/ and https://pingzhitang.cv/.

@@ -43,12 +43,13 @@ img { max-width: 100%; }
 .icon { display: block; width: 20px; height: 20px; }
 :root[data-theme="dark"] .icon { filter: invert(.85); }
 main { max-width: 1184px; padding: 28px 32px 0; margin: auto; }
-.about { display: grid; grid-template-columns: minmax(0, 1fr) 248px; column-gap: 38px; align-items: end; }
-.biography { grid-column: 1; grid-row: 1; }
-.affiliation { color: var(--muted); margin-bottom: 15px; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) 248px; grid-template-areas: "identity identity" "biography portrait" "contacts portrait"; column-gap: 38px; align-items: start; }
+.identity { grid-area: identity; margin-bottom: 15px; }
+.biography { grid-area: biography; }
+.affiliation { color: var(--muted); }
 .biography > p { font-size: 17px; }
-.portrait { grid-column: 2; grid-row: 1; display: block; width: 248px; height: 248px; object-fit: contain; padding: 5px; border: 1px solid var(--line); border-radius: 2px; background: #fff; }
-.contact-links { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; margin-top: 13px; font-size: 16px; }
+.portrait { grid-area: portrait; display: block; width: 248px; height: 248px; object-fit: contain; padding: 5px; border: 1px solid var(--line); border-radius: 2px; background: #fff; }
+.contact-links { grid-area: contacts; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; margin-top: 13px; font-size: 16px; }
 .contact-links > span { color: var(--muted); }
 .section { margin-top: 25px; }
 .publication-note { font-size: 15px; color: var(--muted); margin: -5px 0 2px; }
@@ -65,6 +66,8 @@ main { max-width: 1184px; padding: 28px 32px 0; margin: auto; }
 .paper-description { font-size: 16px; line-height: 1.45; margin-top: 5px; }
 .paper-links { display: flex; flex-wrap: wrap; gap: 4px 17px; margin-top: 5px; font-size: 16px; }
 .experience + .experience { margin-top: 16px; }
+.education + .education { margin-top: 18px; padding-top: 16px; border-top: 1px; }
+.education > p { font-size: 16px; }
 .entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 18px; margin-bottom: 3px; }
 .date { font-size: 16px; color: var(--muted); white-space: nowrap; font-weight: 400; }
 .experience > p { font-size: 16px; }
@@ -99,9 +102,9 @@ main { max-width: 1184px; padding: 28px 32px 0; margin: auto; }
   h1 { font-size: 32px; }
   h2 { font-size: 24px; }
   .about { display: flow-root; }
+  .identity { margin-bottom: 13px; }
   .portrait { float: right; width: 132px; height: 132px; margin: 0 0 9px 18px; padding: 3px; }
   .biography { display: contents; }
-  .affiliation { margin-bottom: 13px; }
   .biography > p { font-size: 17px; }
   .contact-links { clear: both; gap: 5px 17px; margin-top: 12px; font-size: 16px; }
   .contact-links > span { display: none; }
@@ -117,6 +120,7 @@ main { max-width: 1184px; padding: 28px 32px 0; margin: auto; }
   .paper-links { gap: 9px 20px; }
   .paper-links a { padding: 2px 0; }
   .entry-heading { flex-direction: column; gap: 2px; }
+  .education + .education { margin-top: 17px; padding-top: 14px; }
   .honors-list .date { float: none; display: block; margin-left: 0; font-size: 15px; }
   .honors-list li { margin-bottom: 7px; }
   .footer { font-size: 14px; }

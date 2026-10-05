@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <title>Siwei Chen | Peking University</title>
   <link rel="icon" href="./assets/icons/graduation-cap.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css?v=0250c2dae928" />
+  <link rel="stylesheet" href="./styles.css?v=be077f3e3ed4" />
   <script src="./script.js" defer></script>
 </head>
 <body id="top">
@@ -19,9 +19,9 @@
     <div class="header-inner">
       <nav class="section-nav" aria-label="Page sections">
         <a href="#about" aria-current="location">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#research">Research</a>
         <a href="#education">Education</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#beyond">Misc.</a>
       </nav>
@@ -31,10 +31,12 @@
 
   <main id="main">
     <section class="about" id="about" aria-labelledby="name">
-      <img class="portrait" src="./assets/avatar.jpg" alt="Siwei Chen" width="602" height="602" fetchpriority="high" />
-      <div class="biography">
+      <div class="identity">
         <h1 id="name">Siwei Chen</h1>
         <p class="affiliation">Undergraduate, Yuanpei College, Peking University</p>
+      </div>
+      <img class="portrait" src="./assets/avatar.jpg" alt="Siwei Chen" width="602" height="602" fetchpriority="high" />
+      <div class="biography">
         <p>I am an undergraduate at <a href="https://yuanpei.pku.edu.cn/">Yuanpei College, Peking University</a>, majoring in Data Science and Big Data Technology. I work with <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong> at PKU, and <strong>Prof. Fan Lai</strong> at the University of Illinois Urbana-Champaign. My research focuses on <strong>efficient LLM algorithms and systems</strong>, especially reinforcement learning, post-training, and diffusion language models. I am also interested in recursive self-improvement and context management for long-horizon agents. I study how algorithm and system design can work together to improve training and inference efficiency without sacrificing model capability.</p>
       </div>
       <div class="contact-links">
@@ -43,6 +45,42 @@
         <a href="./assets/Siwei-Chen-CV.pdf">CV (PDF)</a>
         <span>Beijing, China</span>
       </div>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <article class="education">
+        <div class="entry-heading"><h3>Peking University, Yuanpei College</h3><span class="date">Sep 2023 &ndash; Present</span></div>
+        <p>B.S. in Data Science and Big Data Technology</p>
+        <p><strong>GPA:</strong> 3.8/4.0 &nbsp; <strong>Major rank:</strong> 1/13 &nbsp; <strong>Overall rank:</strong> 43/355</p>
+        <p class="coursework"><strong>Selected coursework:</strong> Machine Learning (99); Programming in Artificial Intelligence (99); Principles, Challenges, and Industrial Applications of LLMs (99); Practice of Programming in C &amp; C++ (98); Data Structure and Algorithm (A) (95); Probability Theory and Statistics in Information Science (95); Directed Research in AI System (95); Advanced Algebra (93).</p>
+        <p><strong>Teaching assistant:</strong> Probability Theory and Statistics in Information Science; Outdoor Exploration.</p>
+      </article>
+      <article class="education">
+        <div class="entry-heading"><h3>Tsinghua University High School</h3><span class="date">Sep 2017 &ndash; Jun 2023</span></div>
+        <p>High School Certificate</p>
+      </article>
+    </section>
+
+
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research Experience</h2>
+      <article class="experience">
+        <div class="entry-heading"><h3>Efficient Diffusion Language Models</h3><span class="date">Feb 2026 &ndash; Present</span></div>
+        <p>University of Illinois Urbana-Champaign &middot; Advisor: <strong>Prof. Fan Lai</strong></p>
+        <p class="entry-description">Parallel generation, scalable training, and efficient serving. In <a href="#paper-brisk-dlm">BRISK-DLM</a>, we study risk-aware proposal learning and prefix-conditioned selection for faster verified decoding.</p>
+      </article>
+      <article class="experience">
+        <div class="entry-heading"><h3>Efficient Reinforcement Learning for LLMs</h3><span class="date">May 2025 &ndash; Present</span></div>
+        <p>Peking University &middot; Advisors: <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong></p>
+        <p class="entry-description">Investigating rollout stragglers and response length explosion through <a href="#paper-darts">DARTS</a> and <a href="#paper-qlpo">QLPO</a>, combining system optimization with length-aware policy learning.</p>
+      </article>
+      <article class="experience">
+        <div class="entry-heading"><h3>Context Management for Long-Horizon Agents</h3><span class="date">Feb &ndash; May 2026</span></div>
+        <p>Peking University &middot; Advisors: <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong></p>
+        <p class="entry-description">Designed diagnostic tasks and evaluation protocols for <a href="#paper-memclaw">MemClaw-Bench</a>, studying memory capabilities in long-horizon tool-using agents.</p>
+      </article>
     </section>
 
     <section class="section" id="publications" aria-labelledby="publications-title">
@@ -111,32 +149,17 @@
       </div>
     </section>
 
-    <section class="section" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research Experience</h2>
-      <article class="experience">
-        <div class="entry-heading"><h3>Efficient Diffusion Language Models</h3><span class="date">Feb 2026 &ndash; Present</span></div>
-        <p>University of Illinois Urbana-Champaign &middot; Advisor: <strong>Prof. Fan Lai</strong></p>
-        <p class="entry-description">Parallel generation, scalable training, and efficient serving. In <a href="#paper-brisk-dlm">BRISK-DLM</a>, we study risk-aware proposal learning and prefix-conditioned selection for faster verified decoding.</p>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <article class="project">
+        <h3><a href="https://github.com/pkuchensw/usagi-project">Usagi: ICS Course Helper</a></h3>
+        <p>A retrieval-augmented course assistant with source tracing, predictive question generation, and learner state diagnosis. Used by <strong>100+ students</strong>.</span></p>
       </article>
-      <article class="experience">
-        <div class="entry-heading"><h3>Efficient Reinforcement Learning for LLMs</h3><span class="date">May 2025 &ndash; Present</span></div>
-        <p>Peking University &middot; Advisors: <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong></p>
-        <p class="entry-description">Investigating rollout stragglers and response length explosion through <a href="#paper-darts">DARTS</a> and <a href="#paper-qlpo">QLPO</a>, combining system optimization with length-aware policy learning.</p>
+      <article class="project">
+        <h3><a href="https://github.com/pkuchensw/mytorch">MyTorch: Custom PyTorch for CNN Training</a></h3>
+        <p>Implemented CUDA kernels, Python-C bindings, and a computational graph to train CNNs for image recognition. <span class="project-tools">CUDA, C++, Python.</span></p>
       </article>
-      <article class="experience">
-        <div class="entry-heading"><h3>Context Management for Long-Horizon Agents</h3><span class="date">Feb &ndash; May 2026</span></div>
-        <p>Peking University &middot; Advisors: <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong></p>
-        <p class="entry-description">Designed diagnostic tasks and evaluation protocols for <a href="#paper-memclaw">MemClaw-Bench</a>, studying memory capabilities in long-horizon tool-using agents.</p>
-      </article>
-    </section>
-
-    <section class="section" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <div class="entry-heading"><h3>Peking University, Yuanpei College</h3><span class="date">Sep 2023 &ndash; Present</span></div>
-      <p>B.S. in Data Science and Big Data Technology</p>
-      <p><strong>GPA:</strong> 3.8/4.0 &nbsp; <strong>Major rank:</strong> 1/13 &nbsp; <strong>Overall rank:</strong> 43/355</p>
-      <p class="coursework"><strong>Selected coursework:</strong> Machine Learning (99); Programming in Artificial Intelligence (99); Principles, Challenges, and Industrial Applications of LLMs (99); Practice of Programming in C &amp; C++ (98); Data Structure and Algorithm (A) (95); Probability Theory and Statistics in Information Science (95); Directed Research in AI System (95); Advanced Algebra (93).</p>
-      <p><strong>Teaching assistant:</strong> Probability Theory and Statistics in Information Science; Outdoor Exploration.</p>
+      <p><strong>Programming &amp; tools:</strong> Python, C++, Rust, PyTorch, CUDA.</p>
     </section>
 
     <section class="section" id="honors" aria-labelledby="honors-title">
@@ -153,19 +176,6 @@
         <li><span>Freshman Scholarship, Peking University</span><span class="date">2023&ndash;2024</span></li>
         <li><span>Beijing Merit Student</span><span class="date">2023</span></li>
       </ul>
-    </section>
-
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <article class="project">
-        <h3><a href="https://github.com/pkuchensw/usagi-project">Usagi: ICS Course Helper</a></h3>
-        <p>A retrieval-augmented course assistant with source tracing, predictive question generation, and learner state diagnosis. Used by <strong>100+ students</strong>.</span></p>
-      </article>
-      <article class="project">
-        <h3><a href="https://github.com/pkuchensw/mytorch">MyTorch: Custom PyTorch for CNN Training</a></h3>
-        <p>Implemented CUDA kernels, Python-C bindings, and a computational graph to train CNNs for image recognition. <span class="project-tools">CUDA, C++, Python.</span></p>
-      </article>
-      <p><strong>Programming &amp; tools:</strong> Python, C++, Rust, PyTorch, CUDA.</p>
     </section>
 
     <section class="section" id="beyond" aria-labelledby="beyond-title">

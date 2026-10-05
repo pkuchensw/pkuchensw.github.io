@@ -21,7 +21,7 @@ Edit the semantic HTML in `index.html`. All six publication entries are visible 
 
 The layout uses a single content column with 17px body text and 16px publication metadata. Paper figures link to their full-resolution files. On narrow screens, content wraps without reducing the body font size.
 
-Publications follow the biography directly, without a News section. The framed profile photograph is 248px square on desktop and aligns with the bottom of the introductory text; smaller screens use responsive photo sizes.
+Publications follow the biography directly, without a News section. The framed profile photograph is 248px square on desktop and begins below the name and affiliation, alongside the introductory text; smaller screens use responsive photo sizes.
 
 The stylesheet URL in `index.html` includes a cache version to avoid serving old layouts after deployment. When `styles.css` changes, update `v` to the first 12 characters of its SHA-256 hash, using UTF-8 content with LF line endings.
 

@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#eef1f5" />
   <meta name="description" content="Siwei Chen, undergraduate at Peking University researching efficient LLM algorithms and systems, reinforcement learning, recursive self-improvement, and diffusion language models." />
   <meta property="og:title" content="Siwei Chen | Peking University" />
   <meta property="og:description" content="Efficient LLM algorithms and systems. Research on COEVO, BRISK-DLM, DARTS, and long-horizon agents." />
   <meta property="og:type" content="website" />
   <title>Siwei Chen | Peking University</title>
   <link rel="icon" href="./assets/icons/graduation-cap.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css?v=be077f3e3ed4" />
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=dc9976fdd878" />
+  <noscript><style>.photo-gallery, .photo-lightbox { display: none; }</style></noscript>
+  <script src="./assets/pic/photos.js"></script>
+  <script src="./script.js?v=66052f993956" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,20 +32,23 @@
   </header>
 
   <main id="main">
-    <section class="about" id="about" aria-labelledby="name">
-      <div class="identity">
-        <h1 id="name">Siwei Chen</h1>
-        <p class="affiliation">Undergraduate, Yuanpei College, Peking University</p>
-      </div>
+    <aside class="profile-sidebar" aria-label="Profile links">
       <img class="portrait" src="./assets/avatar.jpg" alt="Siwei Chen" width="602" height="602" fetchpriority="high" />
+      <div class="sidebar-identity">
+        <h1 class="sidebar-name" id="name">Siwei Chen</h1>
+        <p class="sidebar-affiliation">Undergraduate, Yuanpei College, Peking University</p>
+      </div>
+      <nav class="profile-links" aria-label="Contact and profile links">
+        <a href="mailto:2300017751@stu.pku.edu.cn"><img class="profile-link-icon" src="./assets/icons/mail.svg" alt="" /><span>Email</span></a>
+        <a href="./assets/Siwei-Chen-CV.pdf" aria-label="CV PDF"><img class="profile-link-icon" src="./assets/icons/file-text.svg" alt="" /><span>CV</span></a>
+        <span class="profile-location" aria-label="Beijing, China"><img class="profile-link-icon" src="./assets/icons/map-pin.svg" alt="" /><span>Beijing</span></span>
+      </nav>
+    </aside>
+    <div class="main-content">
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 class="about-heading" id="about-title">About Me</h2>
       <div class="biography">
         <p>I am an undergraduate at <a href="https://yuanpei.pku.edu.cn/">Yuanpei College, Peking University</a>, majoring in Data Science and Big Data Technology. I work with <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong> at PKU, and <strong>Prof. Fan Lai</strong> at the University of Illinois Urbana-Champaign. My research focuses on <strong>efficient LLM algorithms and systems</strong>, especially reinforcement learning, post-training, and diffusion language models. I am also interested in recursive self-improvement and context management for long-horizon agents. I study how algorithm and system design can work together to improve training and inference efficiency without sacrificing model capability.</p>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:2300017751@stu.pku.edu.cn">Email</a>
-        <a href="https://github.com/pkuchensw">GitHub</a>
-        <a href="./assets/Siwei-Chen-CV.pdf">CV (PDF)</a>
-        <span>Beijing, China</span>
       </div>
     </section>
 
@@ -181,8 +186,27 @@
     <section class="section" id="beyond" aria-labelledby="beyond-title">
       <h2 id="beyond-title">Miscellaneous</h2>
       <p>I enjoy basketball, running, Ultimate Frisbee, and mountain climbing. I am a member of <strong>Shanying Club</strong>, Peking University's mountaineering association, and won second prize at the <strong>PKU Ultimate Frisbee Cup in 2024 and 2025</strong>.</p>
+      <div class="photo-gallery" data-photo-gallery>
+        <div class="gallery-toolbar">
+          <h3>Snapshots</h3>
+          <div class="gallery-actions">
+            <span class="gallery-count" aria-live="polite">Loading</span>
+            <button class="gallery-control gallery-previous" type="button" aria-label="Previous photo" title="Previous photo" hidden><img src="./assets/icons/arrow-right.svg" alt="" /></button>
+            <button class="gallery-control gallery-next" type="button" aria-label="Next photo" title="Next photo" hidden><img src="./assets/icons/arrow-right.svg" alt="" /></button>
+          </div>
+        </div>
+        <div class="photo-strip" tabindex="0" aria-label="Photo gallery" aria-busy="true"></div>
+      </div>
+      <dialog class="photo-lightbox" aria-label="Enlarged photo">
+        <button class="lightbox-close" type="button" aria-label="Close photo" title="Close photo">&times;</button>
+        <button class="lightbox-control lightbox-previous" type="button" aria-label="Previous photo" title="Previous photo"><img src="./assets/icons/arrow-right.svg" alt="" /></button>
+        <img class="lightbox-image" alt="" />
+        <button class="lightbox-control lightbox-next" type="button" aria-label="Next photo" title="Next photo"><img src="./assets/icons/arrow-right.svg" alt="" /></button>
+        <span class="lightbox-count" aria-live="polite"></span>
+      </dialog>
     </section>
     <footer class="footer"><span>&copy; 2026 Siwei Chen &middot; Updated October 2026</span><a href="#top">Back to top</a></footer>
+    </div>
   </main>
 </body>
 </html>

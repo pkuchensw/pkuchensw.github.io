@@ -12,6 +12,7 @@ A responsive academic homepage for GitHub Pages. Open `index.html` directly in a
 - `assets/citations/`: BibTeX downloads for published papers and public preprints.
 - `assets/icons/`: locally bundled Lucide icons, with their license.
 - `assets/*-method.png`: original figures from the author's papers.
+- `assets/pic/`: full-resolution photographs used by the Miscellaneous gallery.
 
 The legacy `style.css` is not loaded by the current page.
 
@@ -21,7 +22,17 @@ Edit the semantic HTML in `index.html`. All six publication entries are visible 
 
 The layout uses a single content column with 17px body text and 16px publication metadata. Paper figures link to their full-resolution files. On narrow screens, content wraps without reducing the body font size.
 
-Publications follow the biography directly, without a News section. The framed profile photograph is 248px square on desktop and begins below the name and affiliation, alongside the introductory text; smaller screens use responsive photo sizes.
+The desktop layout uses a sticky left profile column for the photograph, name, affiliation, and a single row of contact links while the main academic content scrolls independently. Below 720px, the profile column returns to normal document flow above the biography.
+
+The Miscellaneous gallery is a keyboard-accessible, scroll-snapping filmstrip with previous/next controls and a large-image dialog. On the published site it discovers supported images in `assets/pic/` from the GitHub repository automatically, so adding and pushing a `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, or `.gif` is enough. Files are displayed in filename order, and no individual photo paths are stored in `index.html` or `script.js`.
+
+For offline `file://` previews, refresh the bundled snapshot after adding local photos:
+
+```powershell
+.\tools\refresh-photo-snapshot.ps1
+```
+
+This only regenerates `assets/pic/photos.js`; it does not edit the gallery markup.
 
 The stylesheet URL in `index.html` includes a cache version to avoid serving old layouts after deployment. When `styles.css` changes, update `v` to the first 12 characters of its SHA-256 hash, using UTF-8 content with LF line endings.
 

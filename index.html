@@ -3,83 +3,407 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#eef1f5" />
-  <meta name="description" content="Siwei Chen, undergraduate at Peking University researching efficient LLM algorithms and systems, reinforcement learning, recursive self-improvement, and diffusion language models." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Siwei Chen studies large language model systems and efficiency at Peking University, including reinforcement learning, DLM inference and recursive self-improvement." />
   <meta property="og:title" content="Siwei Chen | Peking University" />
-  <meta property="og:description" content="Efficient LLM algorithms and systems. Research on COEVO, BRISK-DLM, DARTS, and long-horizon agents." />
+  <meta property="og:description" content="Explore Siwei Chen’s research on LLM systems and efficiency, from reinforcement learning and DLM inference to recursive self-improvement." />
   <meta property="og:type" content="website" />
   <title>Siwei Chen | Peking University</title>
-  <link rel="icon" href="./assets/icons/graduation-cap.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles.css?v=dc9976fdd878" />
+  <link rel="icon" href="./assets/icons/sc.svg" type="image/svg+xml" />
+  <script>
+    try {
+      if (localStorage.getItem('siwei-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch { /* Storage is optional. */ }
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=7bce762f1b6d" />
+  <link rel="stylesheet" href="./journey.css?v=c892d1aca901" />
+  <link rel="stylesheet" href="./panorama.css?v=ad45ea9a7515" />
   <noscript><style>.photo-gallery, .photo-lightbox { display: none; }</style></noscript>
-  <script src="./assets/pic/photos.js"></script>
-  <script src="./script.js?v=66052f993956" defer></script>
+  <script src="./assets/pic/photos.js" defer></script>
+  <script src="./mountain.js?v=d15268ff2001" defer></script>
+  <script src="./journey.js?v=68b30cb4372a" defer></script>
+  <script src="./script.js?v=55cf03b6e78a" defer></script>
+  <script src="./panorama.js?v=8a4de1d9dee3" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24">
+      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7M8 13h8M8 17h5"/>
+    </symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24">
+      <path d="M3 12c0-4 2-6 6-7v3c-2 1-3 2-3 4h4v7H3zm11 0c0-4 2-6 6-7v3c-2 1-3 2-3 4h4v7h-7z"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="m7 7-5 5 5 5M17 7l5 5-5 5m-4-13-2 16"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 3h7v7m0-7L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M6 4v16l14-8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m5 5 14 14M19 5 5 19"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/>
+    </symbol>
+    <symbol id="i-trail" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M10 3h3v2h2v2h2v2h2v3h-2v2h-2v2h-2v2h-3v-3h2v-2h2v-1H1V9h13V8h-2V6h-2z"/></symbol>
+  </svg>
+
+  <section class="map-cover" id="map" data-view="research" aria-labelledby="map-name">
+    <section class="vista outdoors" id="outdoors" aria-labelledby="outdoors-name" inert>
+      <div class="outdoor-journal">
+        <div class="field-notes">
+          <h2 id="outdoors-name">Outdoors</h2>
+          <div class="activity-picker" aria-label="Activities" role="group">
+            <button type="button" aria-pressed="true" aria-controls="climbing">Climbing</button>
+            <button type="button" aria-pressed="false" aria-controls="ultimate">Ultimate</button>
+            <button type="button" aria-pressed="false" aria-controls="sports">More sports</button>
+          </div>
+          <article id="climbing">
+            <h3>Shanying Club</h3>
+            <p>I climb with Peking University’s mountaineering association in Beijing. I’ve also been a teaching assistant for Outdoor Exploration.</p>
+          </article>
+          <article id="ultimate" hidden>
+            <h3>Ultimate Frisbee</h3>
+            <p>I play Ultimate at PKU. I won second prize at the PKU Ultimate Frisbee Cup in both 2024 and 2025.</p>
+          </article>
+          <article id="sports" hidden>
+            <h3>Basketball &amp; running</h3>
+            <p>When I’m back on campus, I like to go for a run or play basketball.</p>
+          </article>
+          <a class="field-link" href="#beyond">Beyond research <span aria-hidden="true">↓</span></a>
+        </div>
+        <button class="field-print" type="button" hidden></button>
+        <div class="field-play" hidden>
+          <img src="./assets/icons/court.svg" width="192" height="122" alt="Pixel art of a basketball hoop and a running track" />
+        </div>
+      </div>
+    </section>
+
+    <section class="vista photos" id="photos" aria-labelledby="photos-name" inert>
+      <h2 id="photos-name">Trips &amp; photos</h2>
+      <div class="place-picker" role="group" aria-label="Browse photos by city"></div>
+      <div class="photo-trail">
+        <svg class="thread" viewBox="0 0 1000 285" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M60 135 C190 20 239 300 380 180 S510 12 642 93 S855 265 955 153"/>
+        </svg>
+        <div class="prints" aria-live="polite"></div>
+      </div>
+      <div class="trail-pager" hidden>
+        <button type="button" aria-label="Previous photos"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg></button>
+        <span></span>
+        <button type="button" aria-label="Next photos"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg></button>
+      </div>
+    </section>
+
+    <div class="return-path" hidden>
+      <button type="button" data-scene="research"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg>Research map</button>
+      <button type="button" data-scene="photos"><img alt="" src="./assets/icons/camera.svg" width="23" height="20" />Trips &amp; photos</button>
+      <button type="button" data-scene="outdoors"><img alt="" src="./assets/icons/camp.svg" width="31" height="20" />Outdoors</button>
+    </div>
+    <div class="cover-heading">
+      <h1 id="map-name">Siwei Chen</h1>
+      <p>LLM Systems &amp; Efficiency</p>
+    </div>
+    <nav class="cover-nav" aria-label="Quick links">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="./assets/Siwei-Chen-CV.pdf" aria-label="CV (PDF)">CV <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark theme" hidden>
+        <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+        <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </nav>
+
+    <figure class="summit">
+      <div class="map-stage">
+        <div class="route-map">
+          <div class="landscape">
+            <div class="summit-art" role="img" aria-label="Snowy mountains with three schools, research trails, honors and travel photos"></div>
+            <img class="summit-photo" src="./assets/art/siwei.webp" width="1280" height="853" alt="Siwei Chen in front of a snow-covered ridge at golden hour" hidden />
+            <button type="button" class="scene-spot sky-switch" aria-label="Switch to dark theme" hidden></button>
+            <button type="button" class="scene-spot hiker-switch" aria-label="See the mountain photo" hidden></button>
+          </div>
+          <svg class="route" viewBox="0 0 900 500" aria-hidden="true"></svg>
+          <nav class="pins" aria-label="Choose a campus, research area, project or landmark"></nav>
+        </div>
+      </div>
+      <figcaption class="summit-controls">
+        <a class="journey-trigger" href="./journey.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Map stories
+        </a>
+        <button type="button" class="view-switch" aria-label="See the mountain photo" hidden>
+          <svg class="icon camera" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6.5h4L9 4h6l2 2.5h4A1.5 1.5 0 0 1 22.5 8v11a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="12" cy="13" r="4"/></svg>
+          <svg class="icon mountain" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 20 6-11 4 7 5-12 6 16ZM14 11l2 1 1-2 2 1"/><circle cx="6" cy="5" r="2"/></svg>
+          <span>Portrait</span>
+        </button>
+        <button class="snow-toggle" type="button" aria-label="Snowfall" title="Turn on snowfall" aria-pressed="false" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.57 10.55l4.1-1.1-1.1-4.1M17.43 18.65l-1.1-4.1 4.1-1.1M3.34 17 20.66 7M3.57 13.45l4.1 1.1-1.1 4.1M17.43 5.35l-1.1 4.1 4.1 1.1"/></svg>
+          <span>Snow</span>
+        </button>
+      </figcaption>
+    </figure>
+
+    <aside class="map-note" id="map-note" aria-label="Map details" hidden>
+      <button class="map-reset" type="button" aria-label="Close map details and return to the full map">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Back to map</span>
+      </button>
+      <div aria-live="polite" aria-atomic="true">
+        <article data-place="qhfz">
+          <h2>QHFZ <span>2017–2023</span></h2>
+          <p>I spent six years at Tsinghua University High School in Beijing. I built a 3D version of the campus where you can explore the grounds in all four seasons.</p>
+          <div class="note-links"><a href="https://pkuchensw.github.io/qhf-campus/">QHFZ Campus Explorer <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article data-place="pku">
+          <h2>Peking University <span>2023–present</span></h2>
+          <p>I study data science at Yuanpei College and work on efficient RL training with Prof. Bin Cui and Prof. Xupeng Miao.</p>
+          <div class="note-links"><a href="./journey.html#rl-training">Training</a><a href="#honors">Honors</a><a href="#beyond">Life &amp; photos</a></div>
+        </article>
+        <article data-place="uiuc">
+          <h2>UIUC <span>2026–present</span></h2>
+          <p>At the University of Illinois Urbana-Champaign, I work with Prof. Fan Lai on how to generate more verified tokens in each parallel decoding step.</p>
+          <div class="note-links"><a href="./journey.html#inference">Inference</a><a href="./journey.html#brisk-dlm">BRISK-DLM</a></div>
+        </article>
+        <article data-place="honors">
+          <h2>Honors <span>Peking University</span></h2>
+          <ul class="awards">
+            <li>National Scholarship <small>2025–26</small></li>
+            <li>SenseTime Scholarship <small>2026</small></li>
+            <li>Academic Innovation Award <small>2025–26</small></li>
+            <li>Outstanding Research Award <small>2024–25</small></li>
+          </ul>
+          <div class="note-links"><a href="#honors">All honors <span aria-hidden="true">↓</span></a></div>
+        </article>
+        <article data-place="rl-training">
+          <h2>Training</h2>
+          <p>I study how to train language models more efficiently. My work spans RL rollouts, adapting the training context and teaching models to propose better blocks of tokens.</p>
+          <div class="note-links"><a href="./journey.html#darts">DARTS</a><a href="./journey.html#qlpo">QLPO</a><a href="./journey.html#coevo">COEVO</a><a href="./journey.html#brisk-dlm">BRISK-DLM</a></div>
+        </article>
+        <article data-place="rsi">
+          <h2>RSI</h2>
+          <p>Can a model improve the context it learns from? I study recursive self-improvement by letting the training context evolve alongside the model’s parameters.</p>
+          <div class="note-links"><a href="./journey.html#coevo">COEVO</a></div>
+        </article>
+        <article data-place="inference">
+          <h2>Inference</h2>
+          <p>Diffusion language models can propose several tokens at once. I study how to keep more of those tokens after verification, so each decoding step does more useful work.</p>
+          <div class="note-links"><a href="./journey.html#brisk-dlm">BRISK-DLM</a></div>
+        </article>
+        <article data-place="darts">
+          <h2>DARTS</h2>
+          <p>A few long responses can hold up an entire batch. Adaptive sampling and token streaming speed up reinforcement learning by <strong>up to 1.77×</strong>.</p>
+          <div class="note-links"><a href="#paper-darts">Paper &amp; figure <span aria-hidden="true">↓</span></a><a href="./journey.html#rl-training">Training</a></div>
+        </article>
+        <article data-place="qlpo">
+          <h2>QLPO</h2>
+          <p>To shorten responses without changing the reward function, we give short correct answers and long incorrect answers more weight during sampling.</p>
+          <div class="note-links"><a href="#paper-qlpo">Paper &amp; figure <span aria-hidden="true">↓</span></a><a href="./journey.html#rl-training">Training</a></div>
+        </article>
+        <article data-place="coevo">
+          <h2>COEVO</h2>
+          <p>We use policy entropy and attention to the prompt to guide how the training context and the model’s parameters evolve together.</p>
+          <div class="note-links"><a href="#paper-coevo">Paper &amp; figure <span aria-hidden="true">↓</span></a><a href="./journey.html#rsi">RSI</a><a href="./journey.html#rl-training">Training</a></div>
+        </article>
+        <article data-place="brisk-dlm">
+          <h2>BRISK-DLM</h2>
+          <p>Rejecting one token can waste the rest of a block. We learn which tokens are likely to pass verification, improving throughput by <strong>up to 37.4%</strong>.</p>
+          <div class="note-links"><a href="#paper-brisk-dlm">Paper &amp; figure <span aria-hidden="true">↓</span></a><a href="./journey.html#inference">Inference</a><a href="./journey.html#rl-training">Training</a></div>
+        </article>
+      </div>
+    </aside>
+
+    <a class="profile-scroll" href="#about">
+      <span>Scroll to profile</span>
+      <svg aria-hidden="true" viewBox="0 0 16 10" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h3v2h2v2h2v2h2V4h2V2h2V0h3v3h-2v2h-2v2h-2v2H6V7H4V5H2V3H0z"/></svg>
+    </a>
+  </section>
+
   <header class="site-header">
-    <div class="header-inner">
-      <nav class="section-nav" aria-label="Page sections">
+    <div class="header-inner wrap">
+      <a href="#top" class="wordmark" aria-label="Siwei Chen, back to top">
+        <img src="./assets/icons/sc.svg" width="56" height="28" alt="" />
+      </a>
+      <nav id="sections" class="section-nav" aria-label="Page sections">
         <a href="#about" aria-current="location">About</a>
-        <a href="#education">Education</a>
-        <a href="#research">Research</a>
         <a href="#publications">Publications</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
         <a href="#projects">Projects</a>
-        <a href="#beyond">Misc.</a>
+        <a href="#honors">Honors</a>
+        <a href="#beyond">Beyond</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" hidden><img class="icon" src="./assets/icons/moon.svg" alt="" /></button>
+      <div class="header-actions">
+        <span class="location">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
+          Beijing<time id="beijing-time" hidden></time>
+        </span>
+        <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark theme" hidden>
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button class="menu-toggle icon-button" type="button" aria-label="Page sections" aria-controls="sections" aria-expanded="false" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="ridge" aria-hidden="true" hidden>
+      <svg class="peaks" viewBox="0 0 360 14" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <path class="far-peaks"/>
+        <path class="snow-shadow" d="M51 1l7 7 2-1 9 6H49l5-4-3-1 2-2zm70 2 7 6 3-2 7 6h-20l6-4-3-1 2-2zm68-1 6 6 4-1 7 6h-20l5-5-2-1 2-2zm33 0 12 11h-13l4-5-4 1 3-4zm92-2 10 9 3-2 11 6h-30l8-6-3 1 3-4z"/>
+        <path class="near-peaks"/>
+      </svg>
+      <svg class="climber" viewBox="0 0 13 16" shape-rendering="crispEdges">
+        <path fill="#162857" d="M5 0h4v1h1v2H9v2H5V4H4V1h1z"/>
+        <path fill="#ffb580" d="M7 2h2v1h1v1H9v1H7z"/>
+        <path fill="#ff521c" d="M4 5h5v2h1v1h2v1H9v1H8v2H4z"/>
+        <path fill="#cc3112" d="M4 6h2v4h2v2H4z"/>
+        <path fill="#153785" d="M2 6h3v5H1V7h1z"/>
+        <path fill="#457bde" d="M2 7h2v2H2z"/>
+        <path fill="#263a62" d="M11 7h1v8h-1z"/>
+        <path class="stride" fill="#182950" d="M4 11h4v2h1v2h1v1H7v-2H6v-1H5v2H4v1H1v-1h1v-1h1v-2h1z"/>
+      </svg>
     </div>
   </header>
 
-  <main id="main">
-    <aside class="profile-sidebar" aria-label="Profile links">
-      <img class="portrait" src="./assets/avatar.jpg" alt="Siwei Chen" width="602" height="602" fetchpriority="high" />
-      <div class="sidebar-identity">
-        <h1 class="sidebar-name" id="name">Siwei Chen</h1>
-        <p class="sidebar-affiliation">Undergraduate, Yuanpei College, Peking University</p>
+  <main id="main" class="wrap">
+    <section class="about" id="about" aria-labelledby="name">
+      <div class="intro">
+        <div class="identity">
+          <a class="portrait" href="./assets/avatar.jpg" aria-label="View formal portrait of Siwei Chen" title="View formal portrait">
+            <img src="./assets/art/siwei.webp" width="1280" height="853" fetchpriority="high" alt="Siwei Chen in the mountains" />
+          </a>
+          <div>
+            <h2 id="name">Siwei Chen</h2>
+            <p class="affiliation">Yuanpei College, <a href="https://yuanpei.pku.edu.cn/">Peking University</a></p>
+          </div>
+        </div>
+        <div class="biography">
+          <p>I’m an undergraduate at Peking University working on <strong>large language model systems and efficiency</strong>. My research spans <a class="field-rl" href="./journey.html#rl-training">reinforcement learning</a>, <a class="field-inference" href="./journey.html#inference">inference for diffusion language models</a>, and <a class="field-rsi" href="./journey.html#rsi">recursive self-improvement</a>.</p>
+          <p>I work with <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong> at PKU, and <strong>Prof. Fan Lai</strong> at the University of Illinois Urbana-Champaign.</p>
+        </div>
+        <nav class="profile-links" aria-label="Contact and profile links">
+          <a href="mailto:2300017751@stu.pku.edu.cn" class="email">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 6 9-6"/></svg>Email
+          </a>
+          <a href="https://github.com/pkuchensw">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .75a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.15c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.09 0 4.43-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.15c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .75Z"/></svg>GitHub
+          </a>
+          <a href="./assets/Siwei-Chen-CV.pdf" aria-label="CV (PDF)"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>CV</a>
+        </nav>
       </div>
-      <nav class="profile-links" aria-label="Contact and profile links">
-        <a href="mailto:2300017751@stu.pku.edu.cn"><img class="profile-link-icon" src="./assets/icons/mail.svg" alt="" /><span>Email</span></a>
-        <a href="./assets/Siwei-Chen-CV.pdf" aria-label="CV PDF"><img class="profile-link-icon" src="./assets/icons/file-text.svg" alt="" /><span>CV</span></a>
-        <span class="profile-location" aria-label="Beijing, China"><img class="profile-link-icon" src="./assets/icons/map-pin.svg" alt="" /><span>Beijing</span></span>
-      </nav>
-    </aside>
-    <div class="main-content">
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 class="about-heading" id="about-title">About Me</h2>
-      <div class="biography">
-        <p>I am an undergraduate at <a href="https://yuanpei.pku.edu.cn/">Yuanpei College, Peking University</a>, majoring in Data Science and Big Data Technology. I work with <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong> at PKU, and <strong>Prof. Fan Lai</strong> at the University of Illinois Urbana-Champaign. My research focuses on <strong>efficient LLM algorithms and systems</strong>, especially reinforcement learning, post-training, and diffusion language models. I am also interested in recursive self-improvement and context management for long-horizon agents. I study how algorithm and system design can work together to improve training and inference efficiency without sacrificing model capability.</p>
-      </div>
+      <figure class="profile-map">
+        <div class="route-map">
+          <div class="landscape">
+            <div class="summit-art" role="img" aria-label="Snowy mountains with schools and research paths"></div>
+            <button type="button" class="scene-spot sky-switch" aria-label="Switch to dark theme" hidden></button>
+          </div>
+          <svg class="route" viewBox="0 0 900 500" aria-hidden="true"></svg>
+          <nav class="pins" aria-label="Explore a location on the full map"></nav>
+        </div>
+        <figcaption><a href="#map"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Explore full map</a></figcaption>
+      </figure>
     </section>
 
-    <section class="section" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <article class="education">
-        <div class="entry-heading"><h3>Peking University, Yuanpei College</h3><span class="date">Sep 2023 &ndash; Present</span></div>
-        <p>B.S. in Data Science and Big Data Technology</p>
-        <p><strong>GPA:</strong> 3.8/4.0 &nbsp; <strong>Major rank:</strong> 1/13 &nbsp; <strong>Overall rank:</strong> 43/355</p>
-        <p class="coursework"><strong>Selected coursework:</strong> Machine Learning (99); Programming in Artificial Intelligence (99); Principles, Challenges, and Industrial Applications of LLMs (99); Practice of Programming in C &amp; C++ (98); Data Structure and Algorithm (A) (95); Probability Theory and Statistics in Information Science (95); Directed Research in AI System (95); Advanced Algebra (93).</p>
-        <p><strong>Teaching assistant:</strong> Probability Theory and Statistics in Information Science; Outdoor Exploration.</p>
-      </article>
-      <article class="education">
-        <div class="entry-heading"><h3>Tsinghua University High School</h3><span class="date">Sep 2017 &ndash; Jun 2023</span></div>
-        <p>High School Certificate</p>
-      </article>
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <div class="publications-heading">
+        <h2 id="publications-title"><svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2 1h9v1h1v1h1v1h1v11H2z M4 3v10h8V6H9V3z M5 7h6v1H5z M5 9h6v1H5z M5 11h4v1H5z"/></svg>Publications</h2>
+        <div class="publication-filters" role="group" aria-label="Filter publications by type" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="conference" aria-pressed="false">Conferences</button>
+          <button type="button" data-filter="preprint" aria-pressed="false">Preprints</button>
+        </div>
+      </div>
+      <div class="publication-list">
+        <article class="publication" data-type="conference" id="paper-darts">
+          <a class="paper-image" href="./assets/darts-method.png" aria-label="View the full DARTS method figure">
+            <img src="./assets/darts-method.png" alt="DARTS adaptive trajectory sampling and redundancy allocation" width="1404" height="527" loading="lazy" decoding="async" />
+          </a>
+          <div class="paper-content">
+            <p class="venue"><strong>ICML 2026</strong></p>
+            <h3><a href="https://arxiv.org/abs/2605.30859">DARTS: Distribution-Aware Active Rollout Trajectory Shaping for Accelerating LLM Reinforcement Learning</a></h3>
+            <p class="authors">Yujie Wang*, <strong>Siwei Chen*</strong>, Longzan Luo*, Xinyi Liu, Xupeng Miao, Fangcheng Fu, Bin Cui</p>
+            <p class="paper-description">Distribution-aware trajectory sampling, adaptive redundancy allocation, and token-level streaming for up to 1.77&times; faster LLM reinforcement learning.</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2605.30859"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>Paper</a><a href="https://arxiv.org/pdf/2605.30859"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>PDF</a><a href="https://github.com/PKU-DAIR/DARTS"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Code</a><a href="./assets/citations/darts.bib" download><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</a></div>
+          </div>
+        </article>
+        <article class="publication" data-type="conference" id="paper-qlpo">
+          <a class="paper-image" href="./assets/qlpo-method.png" aria-label="View the full QLPO framework figure">
+            <img src="./assets/qlpo-method.png" alt="QLPO training loop with quadrant-weighted sampling by reward and response length" width="2400" height="713" loading="lazy" decoding="async" />
+          </a>
+          <div class="paper-content">
+            <p class="venue"><strong>COLM 2026</strong></p>
+            <h3><a href="https://arxiv.org/abs/2607.21793">QLPO: Quadrant-weighted Sampling for Length-aware Policy Optimization</a></h3>
+            <p class="authors"><strong>Siwei Chen</strong>, Siqi Chen, Xupeng Miao, Bin Cui</p>
+            <p class="paper-description">A resampling-based GRPO variant that favors short-correct and long-incorrect trajectories, introducing implicit length control without changing the reward function.</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2607.21793"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>Paper</a><a href="https://arxiv.org/pdf/2607.21793"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>PDF</a><a href="./assets/citations/qlpo.bib" download><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</a></div>
+          </div>
+        </article>
+        <article class="publication" data-type="conference" id="paper-brisk-dlm">
+          <a class="paper-image" href="./assets/brisk-dlm-method.png" aria-label="View the full BRISK-DLM method figure">
+            <img src="./assets/brisk-dlm-method.png" alt="BRISK-DLM: risk-reward learning, verifier distillation, and prefix-conditioned proposal selection" width="2172" height="724" loading="lazy" decoding="async" />
+          </a>
+          <div class="paper-content">
+            <p class="venue"><strong>ICLR 2027</strong></p>
+            <h3><a href="https://arxiv.org/abs/2609.33390">From Position Risks to Block Survival: <span>Faster Generation for Diffusion Language Models</span></a></h3>
+            <p class="authors"><strong>Siwei Chen*</strong>, Yuxiang Wan*, Yifan Yu, Fan Lai</p>
+            <p class="paper-description"><strong>BRISK-DLM</strong> learns to propose and select tokens that survive verification, increasing throughput by up to <strong>37.4%</strong> while preserving task quality.</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2609.33390"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>Paper</a><a href="https://arxiv.org/pdf/2609.33390"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>PDF</a><a href="./assets/citations/brisk-dlm.bib" download><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</a><button class="demo-trigger" type="button" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Try demo</button></div>
+          </div>
+        </article>
+        <article class="publication" data-type="preprint" id="paper-coevo">
+          <a class="paper-image" href="./assets/coevo-method.png" aria-label="View the full COEVO framework figure">
+            <img src="./assets/coevo-method.png" alt="COEVO: the feedback loop between context evolution and parameter updates" width="1602" height="682" loading="lazy" decoding="async" />
+          </a>
+          <div class="paper-content">
+            <p class="venue">arXiv 2026</p>
+            <h3><a href="https://arxiv.org/abs/2609.33398">COEVO: Co-Evolving Context and Parameters for Recursive Self-Improvement</a></h3>
+            <p class="authors"><strong>Siwei Chen</strong>, Xinping Bao, Xinyu Cai, Yuan Cao, Wan Jiang, Shaohong Chen</p>
+            <p class="paper-description">Jointly adapting model parameters and training context, guided by policy entropy and prompt-conditioned attention.</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2609.33398"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>Paper</a><a href="https://arxiv.org/pdf/2609.33398"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>PDF</a><a href="./assets/citations/coevo.bib" download><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</a></div>
+          </div>
+        </article>
+        <article class="publication" data-type="preprint" id="paper-memclaw">
+          <a class="paper-image" href="./assets/memclaw-method.png" aria-label="View the full MemClaw-Bench framework figure">
+            <img src="./assets/memclaw-method.png" alt="MemClaw-Bench: multi-episode tasks, context management, agent execution, and oracle-based diagnosis across eight memory capabilities" width="1692" height="930" loading="lazy" decoding="async" />
+          </a>
+          <div class="paper-content">
+            <p class="venue">arXiv 2026</p>
+            <h3>MemClaw-Bench: A Capability-Centered Benchmark for Context Management in Long-Horizon Agents</h3>
+            <p class="authors"><strong>Siwei Chen</strong>, Xupeng Miao, Bin Cui</p>
+            <p class="paper-description">Evaluating constraint tracking, version updating, procedure transfer, source conflict resolution, task resumption, and staleness judgment under compressed context.</p>
+          </div>
+        </article>
+        <article class="publication" data-type="conference" id="paper-beyond-sight">
+          <a class="paper-image" href="./assets/beyond-sight-method.png" aria-label="View the full Beyond Sight method figure">
+            <img src="./assets/beyond-sight-method.png" alt="Entity-Enhanced Cognitive Alignment architecture" width="2035" height="737" loading="lazy" decoding="async" />
+          </a>
+          <div class="paper-content">
+            <p class="venue"><strong>CVPR 2025</strong></p>
+            <h3><a href="https://arxiv.org/abs/2411.16824">Beyond Sight: Towards Cognitive Alignment in LVLM via Enriched Visual Knowledge</a></h3>
+            <p class="authors">Yaqi Zhao, Yuanyang Yin, Lin Li, Mingan Lin, Victor Shea-Jay Huang, <strong>Siwei Chen</strong>, Weipeng Chen, Baoqun Yin, Zenan Zhou, Wentao Zhang</p>
+            <p class="paper-description">Multi-granularity visual supervision to improve cognitive alignment between vision encoders and large language models.</p>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2411.16824"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>Paper</a><a href="https://arxiv.org/pdf/2411.16824"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>PDF</a><a href="./assets/citations/beyond-sight.bib" download><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>BibTeX</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="publication-note">* Equal contribution</p>
     </section>
-
-
 
     <section class="section" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research Experience</h2>
+      <h2 id="research-title"><svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M5 1h6v2h-1v3h1v2h1v2h1v2h1v2h-1v1H3v-1H2v-2h1v-2h1V8h1V6h1V3H5z M7 3v4H6v2H5v1h6V9h-1V7H9V3z M6 11v1h1v-1z M8 12v1h1v-1z"/></svg>Research Experience</h2>
+      <p class="research-intro">I study how training and inference systems spend compute, from scheduling RL rollouts to verifying blocks of tokens. In <a href="#paper-coevo">COEVO</a>, I also explore how models can improve their own training context as they learn.</p>
       <article class="experience">
-        <div class="entry-heading"><h3>Efficient Diffusion Language Models</h3><span class="date">Feb 2026 &ndash; Present</span></div>
+        <div class="entry-heading"><h3>Efficient Inference for Diffusion Language Models</h3><span class="date">Feb 2026 &ndash; Present</span></div>
         <p>University of Illinois Urbana-Champaign &middot; Advisor: <strong>Prof. Fan Lai</strong></p>
-        <p class="entry-description">Parallel generation, scalable training, and efficient serving. In <a href="#paper-brisk-dlm">BRISK-DLM</a>, we study risk-aware proposal learning and prefix-conditioned selection for faster verified decoding.</p>
+        <p class="entry-description">I study how to generate more tokens in parallel without wasting work on tokens the verifier will reject. In <a href="#paper-brisk-dlm">BRISK-DLM</a>, we train the model to propose blocks that are more likely to pass verification.</p>
       </article>
       <article class="experience">
         <div class="entry-heading"><h3>Efficient Reinforcement Learning for LLMs</h3><span class="date">May 2025 &ndash; Present</span></div>
         <p>Peking University &middot; Advisors: <strong>Prof. Bin Cui</strong> and <strong>Prof. Xupeng Miao</strong></p>
-        <p class="entry-description">Investigating rollout stragglers and response length explosion through <a href="#paper-darts">DARTS</a> and <a href="#paper-qlpo">QLPO</a>, combining system optimization with length-aware policy learning.</p>
+        <p class="entry-description">A single long response can hold up an entire training batch. In <a href="#paper-darts">DARTS</a>, we reduce this delay through adaptive sampling and token streaming. In <a href="#paper-qlpo">QLPO</a>, we control response length without changing the reward function.</p>
       </article>
       <article class="experience">
         <div class="entry-heading"><h3>Context Management for Long-Horizon Agents</h3><span class="date">Feb &ndash; May 2026</span></div>
@@ -88,79 +412,31 @@
       </article>
     </section>
 
-    <section class="section" id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">Publications &amp; Preprints</h2>
-      <p class="publication-note">* Equal contribution</p>
-      <div class="publication-list">
-        <article class="publication" id="paper-darts">
-          <a class="paper-image" href="./assets/darts-method.png" aria-label="View the full DARTS method figure"><img src="./assets/darts-method.png" alt="DARTS adaptive trajectory sampling and redundancy allocation" width="800" height="480" loading="lazy" /></a>
-          <div class="paper-content">
-            <h3><a href="https://arxiv.org/abs/2605.30859">DARTS: Distribution-Aware Active Rollout Trajectory Shaping for Accelerating LLM Reinforcement Learning</a></h3>
-            <p class="authors">Yujie Wang*, <strong>Siwei Chen*</strong>, Longzan Luo*, Xinyi Liu, Xupeng Miao, Fangcheng Fu, Bin Cui</p>
-            <p class="venue"><strong>ICML 2026</strong></p>
-            <p class="paper-description">Distribution-aware trajectory sampling, adaptive redundancy allocation, and token-level streaming for up to 1.77&times; faster LLM reinforcement learning.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2605.30859">Paper</a><a href="https://arxiv.org/pdf/2605.30859">PDF</a><a href="https://github.com/PKU-DAIR/DARTS">Code</a><a href="./assets/citations/darts.bib" download>BibTeX</a></div>
-          </div>
-        </article>
-        <article class="publication" id="paper-qlpo">
-          <a class="paper-image" href="./assets/qlpo-method.png" aria-label="View the full QLPO framework figure"><img src="./assets/qlpo-method.png" alt="QLPO training loop with quadrant-weighted sampling by reward and response length" width="2400" height="713" loading="lazy" /></a>
-          <div class="paper-content">
-            <h3><a href="https://arxiv.org/abs/2607.21793">QLPO: Quadrant-weighted Sampling for Length-aware Policy Optimization</a></h3>
-            <p class="authors"><strong>Siwei Chen</strong>, Siqi Chen, Xupeng Miao, Bin Cui</p>
-            <p class="venue"><strong>COLM 2026</strong></p>
-            <p class="paper-description">A resampling-based GRPO variant that favors short-correct and long-incorrect trajectories, introducing implicit length control without changing the reward function.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2607.21793">Paper</a><a href="https://arxiv.org/pdf/2607.21793">PDF</a><a href="./assets/citations/qlpo.bib" download>BibTeX</a></div>
-          </div>
-        </article>
-        <article class="publication" id="paper-brisk-dlm">
-          <a class="paper-image" href="./assets/brisk-dlm-method.png" aria-label="View the full BRISK-DLM method figure"><img src="./assets/brisk-dlm-method.png" alt="BRISK-DLM: risk-reward learning, verifier distillation, and prefix-conditioned proposal selection" width="800" height="480" loading="lazy" /></a>
-          <div class="paper-content">
-            <h3><a href="https://arxiv.org/abs/2609.33390">From Position Risks to Block Survival: Faster Generation for Diffusion Language Models</a></h3>
-            <p class="authors"><strong>Siwei Chen*</strong>, Yuxiang Wan*, Yifan Yu, Fan Lai</p>
-            <p class="venue">arXiv preprint, 2026</p>
-            <p class="paper-description"><strong>BRISK-DLM</strong> aligns proposal learning and selection with verified decoding progress, improving throughput by up to 37.4% while preserving task quality.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2609.33390">Paper</a><a href="https://arxiv.org/pdf/2609.33390">PDF</a><a href="./assets/citations/brisk-dlm.bib" download>BibTeX</a></div>
-          </div>
-        </article>
-        <article class="publication" id="paper-coevo">
-          <a class="paper-image" href="./assets/coevo-method.png" aria-label="View the full COEVO framework figure"><img src="./assets/coevo-method.png" alt="COEVO: the feedback loop between context evolution and parameter updates" width="800" height="480" loading="lazy" /></a>
-          <div class="paper-content">
-            <h3><a href="https://arxiv.org/abs/2609.33398">COEVO: Co-Evolving Context and Parameters for Recursive Self-Improvement</a></h3>
-            <p class="authors"><strong>Siwei Chen</strong>, Xinping Bao, Xinyu Cai, Yuan Cao, Wan Jiang, Shaohong Chen</p>
-            <p class="venue">arXiv preprint, 2026</p>
-            <p class="paper-description">Jointly adapting model parameters and training context, guided by policy entropy and prompt-conditioned attention.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2609.33398">Paper</a><a href="https://arxiv.org/pdf/2609.33398">PDF</a><a href="./assets/citations/coevo.bib" download>BibTeX</a></div>
-          </div>
-        </article>
-        <article class="publication" id="paper-memclaw">
-          <a class="paper-image" href="./assets/memclaw-method.png" aria-label="View the full MemClaw-Bench framework figure"><img src="./assets/memclaw-method.png" alt="MemClaw-Bench: multi-episode tasks, context management, agent execution, and oracle-based diagnosis across eight memory capabilities" width="1692" height="930" loading="lazy" /></a>
-          <div class="paper-content">
-            <h3>MemClaw-Bench: A Capability-Centered Benchmark for Context Management in Long-Horizon Agents</h3>
-            <p class="authors"><strong>Siwei Chen</strong>, Xupeng Miao, Bin Cui</p>
-            <p class="venue">arXiv preprint, 2026</p>
-            <p class="paper-description">Evaluating constraint tracking, version updating, procedure transfer, source conflict resolution, task resumption, and staleness judgment under compressed context.</p>
-          </div>
-        </article>
-        <article class="publication" id="paper-beyond-sight">
-          <a class="paper-image" href="./assets/beyond-sight-method.png" aria-label="View the full Beyond Sight method figure"><img src="./assets/beyond-sight-method.png" alt="Entity-Enhanced Cognitive Alignment architecture" width="800" height="480" loading="lazy" /></a>
-          <div class="paper-content">
-            <h3><a href="https://arxiv.org/abs/2411.16824">Beyond Sight: Towards Cognitive Alignment in LVLM via Enriched Visual Knowledge</a></h3>
-            <p class="authors">Yaqi Zhao, Yuanyang Yin, Lin Li, Mingan Lin, Victor Shea-Jay Huang, <strong>Siwei Chen</strong>, Weipeng Chen, Baoqun Yin, Zenan Zhou, Wentao Zhang</p>
-            <p class="venue"><strong>CVPR 2025</strong></p>
-            <p class="paper-description">Multi-granularity visual supervision to improve cognitive alignment between vision encoders and large language models.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2411.16824">Paper</a><a href="https://arxiv.org/pdf/2411.16824">PDF</a><a href="./assets/citations/beyond-sight.bib" download>BibTeX</a></div>
-          </div>
-        </article>
-      </div>
+    <section class="section" id="education" aria-labelledby="education-title">
+      <h2 id="education-title"><svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M7 2h2v1h2v1h2v1h2v1h1v1h-2v1h-2v1h-2v1H6V9H4V8H2V7H1v4H0V6h1V5h2V4h2V3h2z M3 9h1v1h2v1h4v-1h2V9h1v4h-2v1H5v-1H3z"/></svg>Education</h2>
+      <article class="education">
+        <a class="entry-landmark" href="./journey.html#pku" aria-label="Explore PKU on the map"><img src="./assets/icons/pku.svg" alt="" width="40" height="30" /></a>
+        <div class="entry-heading"><h3>Peking University, Yuanpei College</h3><span class="date">Sep 2023 &ndash; Present</span></div>
+        <p>B.S. in Data Science and Big Data Technology</p>
+        <p><strong>GPA:</strong> 3.8/4.0 &nbsp; <strong>Major rank:</strong> 1/13 &nbsp; <strong>Overall rank:</strong> 43/355</p>
+        <details class="coursework"><summary>Selected coursework</summary><p>Machine Learning (99); Programming in Artificial Intelligence (99); Principles, Challenges, and Industrial Applications of LLMs (99); Practice of Programming in C &amp; C++ (98); Data Structure and Algorithm (A) (95); Probability Theory and Statistics in Information Science (95); Directed Research in AI System (95); Advanced Algebra (93).</p></details>
+        <p><strong>Teaching assistant:</strong> Probability Theory and Statistics in Information Science; Outdoor Exploration.</p>
+      </article>
+      <article class="education">
+        <a class="entry-landmark" href="./journey.html#qhfz" aria-label="Explore QHFZ on the map"><img src="./assets/icons/qhfz.svg" alt="" width="40" height="30" /></a>
+        <div class="entry-heading"><h3>Tsinghua University High School</h3><span class="date">Sep 2017 &ndash; Jun 2023</span></div>
+        <p>High School Certificate</p>
+        <p><a href="https://pkuchensw.github.io/qhf-campus/">QHFZ Campus Explorer <span aria-hidden="true">↗</span></a></p>
+      </article>
     </section>
 
     <section class="section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
+      <h2 id="projects-title"><svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M0 2h16v12H0z M1 5v8h14V5z M3 6h2v1h1v1h1v2H6v1H5v1H3v-1h1v-1h1V8H4V7H3z M8 11h4v1H8z"/></svg>Projects</h2>
       <article class="project">
         <h3><a href="https://github.com/pkuchensw/usagi-project">Usagi: ICS Course Helper</a></h3>
-        <p>A retrieval-augmented course assistant with source tracing, predictive question generation, and learner state diagnosis. Used by <strong>100+ students</strong>.</span></p>
+        <p>A retrieval-augmented course assistant with source tracing, predictive question generation, and learner state diagnosis. Used by <strong>100+ students</strong>.</p>
       </article>
-      <article class="project">
+      <article class="project" id="project-mytorch">
         <h3><a href="https://github.com/pkuchensw/mytorch">MyTorch: Custom PyTorch for CNN Training</a></h3>
         <p>Implemented CUDA kernels, Python-C bindings, and a computational graph to train CNNs for image recognition. <span class="project-tools">CUDA, C++, Python.</span></p>
       </article>
@@ -168,7 +444,7 @@
     </section>
 
     <section class="section" id="honors" aria-labelledby="honors-title">
-      <h2 id="honors-title">Honors &amp; Awards</h2>
+      <h2 id="honors-title"><svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 1h10v1h3v5h-1v1h-2v1h-2v1H9v2h2v1h1v2H4v-2h1v-1h2v-2H5V9H3V8H1V7H0V2h3z M1 3v3h1v1h2V6H3V3z M13 3v3h-1v1h2V6h1V3z M5 3v3h1V3z"/></svg>Honors &amp; Awards</h2>
       <ul class="honors-list">
         <li><span>National Scholarship (China’s highest-level undergraduate scholarship)</span><span class="date">2025&ndash;2026</span></li>
         <li><span>Academic Innovation Award, Peking University</span><span class="date">2025&ndash;2026</span></li>
@@ -184,7 +460,7 @@
     </section>
 
     <section class="section" id="beyond" aria-labelledby="beyond-title">
-      <h2 id="beyond-title">Miscellaneous</h2>
+      <h2 id="beyond-title"><svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 2h2v2H3z M0 12h1v-2h1V8h1V7h2v1h1V6h1V4h1V2h2v2h1v2h1v2h1v2h1v2h1v2H0z M9 5v1H8v2H7v2h1V9h2v1h1V8h-1V6H9z"/></svg>Beyond Research</h2>
       <p>I enjoy basketball, running, Ultimate Frisbee, and mountain climbing. I am a member of <strong>Shanying Club</strong>, Peking University's mountaineering association, and won second prize at the <strong>PKU Ultimate Frisbee Cup in 2024 and 2025</strong>.</p>
       <div class="photo-gallery" data-photo-gallery>
         <div class="gallery-toolbar">
@@ -200,13 +476,55 @@
       <dialog class="photo-lightbox" aria-label="Enlarged photo">
         <button class="lightbox-close" type="button" aria-label="Close photo" title="Close photo">&times;</button>
         <button class="lightbox-control lightbox-previous" type="button" aria-label="Previous photo" title="Previous photo"><img src="./assets/icons/arrow-right.svg" alt="" /></button>
+        <span class="lightbox-caption"></span>
         <img class="lightbox-image" alt="" />
         <button class="lightbox-control lightbox-next" type="button" aria-label="Next photo" title="Next photo"><img src="./assets/icons/arrow-right.svg" alt="" /></button>
         <span class="lightbox-count" aria-live="polite"></span>
       </dialog>
     </section>
-    <footer class="footer"><span>&copy; 2026 Siwei Chen &middot; Updated October 2026</span><a href="#top">Back to top</a></footer>
-    </div>
+
+    <footer class="footer">
+      <span>&copy; 2026 Siwei Chen &middot; Updated December 2026</span>
+      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </footer>
   </main>
+
+  <dialog class="detail-dialog figure-dialog" aria-labelledby="figure-title">
+    <div class="dialog-heading">
+      <h2 id="figure-title">Method figure</h2>
+      <button type="button" class="icon-button dialog-close" aria-label="Close figure"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="figure-viewport" tabindex="0" role="region" aria-label="Paper figure">
+      <img class="method-image" alt="" />
+    </div>
+    <div class="figure-tools">
+      <button class="figure-zoom" type="button" aria-controls="figure-viewport">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/></svg>
+        <span>Zoom in</span>
+      </button>
+      <a class="original-link">Open full size <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </div>
+  </dialog>
+  <dialog class="detail-dialog demo" aria-labelledby="demo-heading">
+    <div class="dialog-heading">
+      <span class="demo-label">BRISK-DLM &middot; Prefix verification</span>
+      <button type="button" class="icon-button dialog-close" aria-label="Close demo"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <h2 id="demo-heading">How far can a block go?</h2>
+    <p>In this toy example, the model proposes six tokens after “The hiker”. The verifier keeps only the tokens before the first mismatch. Pick a token to move the mismatch.</p>
+    <p class="reference">Reference &nbsp; <strong>reaches the summit just before sunrise</strong></p>
+    <div class="tokens" role="group" aria-label="Choose the first mismatched token">
+      <button type="button" data-miss="leaves">reaches</button>
+      <button type="button" data-miss="a">the</button>
+      <button type="button" data-miss="valley">summit</button>
+      <button type="button" data-miss="well">just</button>
+      <button type="button" data-miss="after">before</button>
+      <button type="button" data-miss="sunset">sunrise</button>
+    </div>
+    <div class="legend"><span>Kept</span><span>Mismatch</span><span>Discarded</span></div>
+    <p class="demo-result" role="status"></p>
+    <p>An early mistake costs more progress. BRISK-DLM weighs errors by position and uses the prefix to select proposals before verification.</p>
+    <a href="https://arxiv.org/abs/2609.33390" class="original-link">Read the paper <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+  </dialog>
 </body>
 </html>

@@ -10,21 +10,15 @@
 
   // Use the same ordered files, captions and lightbox as the gallery below.
   const strip = document.querySelector('.photo-strip');
-  const prints = cover.querySelector('.prints');
-  const places = cover.querySelector('.place-picker');
-  const pager = cover.querySelector('.trail-pager');
   const outdoorPrint = cover.querySelector('.outdoors .field-print');
   const play = cover.querySelector('.field-play');
   const picker = cover.querySelector('.activity-picker');
-  let city = '';
-  let page = 0;
-  const perPage = 4;
   function fillPrint(button, link) {
     const { picture, caption, city, photoIndex } = link.dataset;
     const image = new Image();
     image.decoding = 'async';
     image.alt = link.querySelector('img').alt;
-    image.src = picture === 'mountains' ? './assets/art/siwei.webp' : link.href;
+    image.src = picture === 'mountains' ? './assets/art/siwei.webp' : link.querySelector('img').src;
     const title = document.createElement('span');
     title.textContent = caption || 'Photo ' + (Number(photoIndex) + 1);
     button.type = 'button';
@@ -38,41 +32,9 @@
     }
     button.setAttribute('aria-label', 'Enlarge ' + title.textContent + (city ? ', ' + city : ''));
     button.onclick = () => strip.dispatchEvent(new CustomEvent('open-photo', {
-      detail: { link, city: button === outdoorPrint ? '' : city }
+      detail: { link }
     }));
   }
-  function updatePlaces() {
-    const cities = new Set([...strip.querySelectorAll('[data-city]')].map(link => link.dataset.city));
-    if (!cities.has(city)) city = '';
-    places.hidden = !cities.size;
-    places.replaceChildren(...['', ...cities].map(name => {
-      const option = document.createElement('button');
-      option.type = 'button';
-      option.textContent = name || 'All';
-      option.setAttribute('aria-pressed', String(city === name));
-      option.onclick = () => {
-        city = name;
-        for (const child of places.children) child.setAttribute('aria-pressed', String(child === option));
-        showPrints(0);
-      };
-      return option;
-    }));
-  }
-  function showPrints(n) {
-    const links = [...strip.querySelectorAll('.photo-open')].filter(link => !city || link.dataset.city === city);
-    const pages = Math.ceil(links.length / perPage);
-    if (!pages) return;
-    page = (n + pages) % pages;
-    prints.replaceChildren(...links.slice(page * perPage, (page + 1) * perPage).map(link => {
-      const button = document.createElement('button');
-      fillPrint(button, link);
-      return button;
-    }));
-    pager.hidden = pages < 2;
-    pager.querySelector('span').textContent = (page + 1) + ' / ' + pages;
-  }
-  pager.firstElementChild.onclick = () => showPrints(page - 1);
-  pager.lastElementChild.onclick = () => showPrints(page + 1);
 
   function activity(id) {
     for (const button of picker.children) {
@@ -90,14 +52,10 @@
     const button = event.target.closest('button');
     if (button) activity(button.getAttribute('aria-controls'));
   });
-  function updatePrints() {
-    if (cover.dataset.view === 'photos') {
-      updatePlaces();
-      showPrints(page);
-    }
+  function updateOutdoor() {
     if (cover.dataset.view === 'outdoors') activity(picker.querySelector('[aria-pressed="true"]').getAttribute('aria-controls'));
   }
-  new MutationObserver(updatePrints).observe(strip, { childList: true });
+  new MutationObserver(updateOutdoor).observe(strip, { childList: true });
 
   const panels = [...cover.querySelectorAll('.vista')];
   const controls = cover.querySelector('.summit-controls');
@@ -116,7 +74,7 @@
     controls.style.visibility = main ? '' : 'hidden';
     back.hidden = main;
     for (const panel of panels) panel.inert = panel.id !== scene;
-    updatePrints();
+    updateOutdoor();
     if (focus) {
       const target = main ? stage.querySelector('[data-scene="' + previous + '"]')
         : document.getElementById(scene).querySelector('h2');
@@ -161,6 +119,7 @@
         (event.target !== document.body && !cover.contains(event.target)) || event.target.closest('.pins')) return;
     if (event.key === 'Escape') select('research');
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      if (event.target.closest('.photos')) return;
       const target = adjacent(event.key === 'ArrowLeft' ? -1 : 1);
       if (target) {
         event.preventDefault();
@@ -170,7 +129,7 @@
   });
   let start;
   cover.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 && canPan() && !places.contains(event.target) ? event.touches[0] : null;
+    start = event.touches.length === 1 && canPan() && !event.target.closest('.trip-rail, .postcard, .trip-atlas') ? event.touches[0] : null;
   }, { passive: true });
   cover.addEventListener('touchend', event => {
     if (!start || event.touches.length) return;

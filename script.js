@@ -277,23 +277,13 @@
     const lightboxCaption = lightbox.querySelector('.lightbox-caption');
     let album = [];
     let position = 0;
-    // Tie location and caption to each file, independent of its position in the album.
-    const captions = {
-      '0d4dbbc6': ['street', 'Lijiang', 'Street corners', 'Siwei in a red jacket on a sunlit stone lane'],
-      'ac57e61e': ['poster', 'Seoul', 'DARTS · ICML 2026', 'Siwei presenting the DARTS poster'],
-      'b4935b07': ['frisbee', 'Beijing', 'Ultimate Frisbee', 'An Ultimate Frisbee player reaches for a catch'],
-      'z5f0052b': ['mountains', 'Lijiang', 'Mountain light', 'Siwei in front of sunlit snowy peaks']
-    };
     let photoFiles = [];
     let photos = [];
     let current = 0;
 
     function normalizePhotoFiles(files) {
       return [...new Set(files.filter(file => typeof file === 'string' && !file.includes('/') && imageFile.test(file)))]
-        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-    }
-    function localPhotoUrl(file) {
-      return './assets/pic/' + encodeURIComponent(file);
+        .sort((a, b) => a.localeCompare(b, 'zh-CN', { numeric: true, sensitivity: 'base' }));
     }
     function updateCount() {
       if (!photos.length) {
@@ -316,19 +306,14 @@
         const image = document.createElement('img');
         figure.className = 'photo-slide';
         link.className = 'photo-open';
-        link.href = localPhotoUrl(file);
-        link.dataset.photoIndex = String(index);
-        link.setAttribute('aria-label', `Open photo ${index + 1} of ${normalized.length}`);
-        image.src = link.href;
-        const named = file.match(/^(.+?)--(.+)\.[^.]+$/);
-        const [picture, city, caption, alt] = captions[file.slice(0, 8)]
-          || (named ? ['', named[1].trim(), named[2].trim()] : []);
-        if (city && caption) {
-          Object.assign(link.dataset, { picture, city, caption });
-          link.setAttribute('aria-label', `Open ${caption}, ${city}`);
-        }
-        image.alt = city ? `${alt || caption} in ${city}` : `Photo ${index + 1} from Siwei Chen's gallery`;
+        const { city, caption, picture, number, url, preview } = window.tripAlbum.describe(file);
+        const label = [caption, city].filter(Boolean).join(' · ') || 'Photo ' + (index + 1);
+        link.href = url;
+        Object.assign(link.dataset, { picture, city, caption, number, photoIndex: index });
+        link.setAttribute('aria-label', 'Open ' + label);
+        image.alt = label;
         image.loading = 'lazy';
+        image.src = preview;
         image.decoding = 'async';
         link.append(image);
         figure.append(link);
@@ -363,14 +348,15 @@
       updateCount();
       lightboxCount.textContent = `${position + 1} / ${album.length}`;
       if (!lightbox.open) lightbox.showModal();
+      if (album !== photos) strip.dispatchEvent(new CustomEvent('trip-photo-change', { detail: link }));
     }
 
-    function openAlbum(link, city) {
-      album = city ? photos.filter(photo => photo.dataset.city === city) : photos;
+    function openAlbum(link, links = photos) {
+      album = links;
       for (const control of lightbox.querySelectorAll('.lightbox-control')) control.hidden = album.length < 2;
       showPhoto(album.indexOf(link));
     }
-    strip.addEventListener('open-photo', event => openAlbum(event.detail.link, event.detail.city));
+    strip.addEventListener('open-photo', event => openAlbum(event.detail.link, event.detail.links));
 
     previous.addEventListener('click', () => scrollToPhoto(current - 1));
     next.addEventListener('click', () => scrollToPhoto(current + 1));
@@ -395,6 +381,7 @@
     lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
     lightbox.querySelector('.lightbox-previous').addEventListener('click', () => showPhoto(position - 1));
     lightbox.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(position + 1));
+    window.tripAlbum.onSwipe(lightboxImage, step => showPhoto(position + step));
     lightbox.addEventListener('close', () => scrollToPhoto(current));
     lightbox.addEventListener('click', event => {
       if (event.target === lightbox) lightbox.close();
@@ -407,13 +394,17 @@
     });
 
     renderPhotos(Array.isArray(window.SIWEI_PHOTOS) ? window.SIWEI_PHOTOS : []);
-    if (location.protocol === 'file:') return;
+    if (location.hostname !== 'pkuchensw.github.io') return;
     fetch(photoApi, { headers: { Accept: 'application/vnd.github+json' } })
       .then(response => {
         if (!response.ok) throw new Error(`Photo directory request failed: ${response.status}`);
         return response.json();
       })
-      .then(items => renderPhotos(items.filter(item => item.type === 'file').map(item => item.name)))
+      // Keep the optimized album alongside any photos added directly on GitHub.
+      .then(items => renderPhotos([
+        ...Object.keys(window.SIWEI_LARGE || {}),
+        ...items.filter(item => item.type === 'file').map(item => item.name)
+      ]))
       .catch(() => { /* The bundled snapshot keeps the gallery available offline. */ });
   }
 })();

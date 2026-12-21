@@ -17,13 +17,18 @@
   </script>
   <link rel="stylesheet" href="./styles.css?v=7bce762f1b6d" />
   <link rel="stylesheet" href="./journey.css?v=c892d1aca901" />
-  <link rel="stylesheet" href="./panorama.css?v=ad45ea9a7515" />
+  <link rel="stylesheet" href="./panorama.css?v=949ff59c399d" />
+  <link rel="stylesheet" href="./trips.css?v=7d00c2c89774" />
   <noscript><style>.photo-gallery, .photo-lightbox { display: none; }</style></noscript>
-  <script src="./assets/pic/photos.js" defer></script>
+  <script src="./assets/pic/photos.js?v=ff4ba21a62f5" defer></script>
+  <script src="./photo-library.js?v=98a55614b3dd" defer></script>
   <script src="./mountain.js?v=d15268ff2001" defer></script>
-  <script src="./journey.js?v=68b30cb4372a" defer></script>
-  <script src="./script.js?v=55cf03b6e78a" defer></script>
-  <script src="./panorama.js?v=8a4de1d9dee3" defer></script>
+  <script src="./journey.js?v=993ad94dc3e8" defer></script>
+  <script src="./script.js?v=a781c8e660fc" defer></script>
+  <script src="./panorama.js?v=eb7ef96ceb2e" defer></script>
+  <script src="./assets/art/atlas.js?v=6861171d8b48" defer></script>
+  <script src="./globe.js?v=bbff1063bae6" defer></script>
+  <script src="./trips.js?v=aded763d32b6" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,10 +54,11 @@
     <symbol id="i-book" viewBox="0 0 24 24">
       <path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/>
     </symbol>
+    <symbol id="trip-plane" viewBox="0 0 32 32"><path fill="currentColor" d="M0 9h4v2h2v2h6V9h-2V5H8V1h5v2h2v2h2v3h2v2h2v3h7v1h3v1h1v2h-1v1h-3v1h-7v3h-2v2h-2v3h-2v2h-2v2H8v-4h2v-4h2v-4H6v2H4v2H0v-4h2v-6H0z"/></symbol>
     <symbol id="i-trail" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M10 3h3v2h2v2h2v2h2v3h-2v2h-2v2h-2v2h-3v-3h2v-2h2v-1H1V9h13V8h-2V6h-2z"/></symbol>
   </svg>
 
-  <section class="map-cover" id="map" data-view="research" aria-labelledby="map-name">
+  <section class="map-cover" id="map" data-view="research" aria-labelledby="map-name" hidden>
     <section class="vista outdoors" id="outdoors" aria-labelledby="outdoors-name" inert>
       <div class="outdoor-journal">
         <div class="field-notes">
@@ -84,19 +90,78 @@
     </section>
 
     <section class="vista photos" id="photos" aria-labelledby="photos-name" inert>
-      <h2 id="photos-name">Trips &amp; photos</h2>
-      <div class="place-picker" role="group" aria-label="Browse photos by city"></div>
-      <div class="photo-trail">
-        <svg class="thread" viewBox="0 0 1000 285" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M60 135 C190 20 239 300 380 180 S510 12 642 93 S855 265 955 153"/>
-        </svg>
-        <div class="prints" aria-live="polite"></div>
+      <div class="trip-heading">
+        <h2 id="photos-name">Trips &amp; photos</h2>
+        <p class="trip-totals"></p>
       </div>
-      <div class="trail-pager" hidden>
-        <button type="button" aria-label="Previous photos"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg></button>
-        <span></span>
-        <button type="button" aria-label="Next photos"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg></button>
+      <div class="trip-body">
+        <div class="trip-atlas">
+          <button type="button" class="trip-sun sky-switch" aria-label="Switch to dark theme" hidden></button>
+          <div class="atlas-toolbar">
+            <div class="atlas-views" role="group" aria-label="Map view">
+              <button type="button" data-map-view="world" aria-pressed="true">
+                <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>World
+              </button>
+              <button type="button" data-map-view="china" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>China</button>
+            </div>
+            <div class="atlas-key"><span>With photos</span><span>No photos yet</span></div>
+          </div>
+          <div class="travel-map" role="group" aria-label="Places visited from Beijing">
+            <canvas class="planet" aria-hidden="true"></canvas>
+            <svg class="flights" aria-hidden="true"></svg>
+            <div class="place-labels"></div>
+            <button class="china-zoom" type="button" aria-label="Zoom into China">China <span aria-hidden="true">↗</span></button>
+            <button class="globe-reset" type="button" hidden>↺ Reset view</button>
+            <span class="spin-hint"><svg class="icon" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10h20M7 5l-5 5 5 5m10-10 5 5-5 5"/></svg>Drag to rotate</span>
+          </div>
+        </div>
+        <article class="postcard" aria-label="Selected place">
+          <svg class="airmail-stamp" aria-hidden="true" viewBox="0 0 104 84">
+            <defs><path id="stamp-arc" d="M32 45a29 29 0 1 1 58 0a29 29 0 1 1-58 0"/></defs>
+            <circle cx="61" cy="45" r="37" fill="#fffaf1" stroke-width="3" stroke-dasharray="2.2 1.8" />
+            <circle cx="61" cy="45" r="34" />
+            <circle cx="61" cy="45" r="23" />
+            <text><textPath href="#stamp-arc" startOffset="25%" text-anchor="middle" class="stamp-city"></textPath></text>
+            <text><textPath href="#stamp-arc" startOffset="75%" text-anchor="middle">✦  AIR MAIL  ✦</textPath></text>
+            <image href="./assets/icons/camera.svg" x="45" y="31" width="32" height="28" />
+            <path d="M0 45q7-6 17 0t17 0M0 51q7-6 17 0t17 0M0 57q7-6 17 0t17 0" stroke-width="1.7"/>
+          </svg>
+          <button class="postcard-open" type="button">
+            <img class="postcard-image" alt="" />
+            <svg class="expand-photo icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          </button>
+          <div class="blank-print" hidden>
+            <svg aria-hidden="true" viewBox="0 0 180 84">
+              <path class="post-line" d="M15 61Q69 -24 161 38" />
+              <circle cx="15" cy="61" r="5"/><circle cx="161" cy="38" r="5"/>
+              <g transform="translate(84 14) rotate(-6)" class="post-plane"><use href="#trip-plane" x="-13" y="-13" width="26" height="26"/></g>
+            </svg>
+            <span>No photos yet</span>
+          </div>
+          <div class="postcard-info">
+            <div class="postcard-place">
+              <label>
+                <span class="trip-city"></span>
+                <svg class="icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg>
+                <select class="trip-select" aria-label="Choose a place"></select>
+              </label>
+              <p class="trip-region"></p>
+            </div>
+            <div class="postcard-controls">
+              <button type="button" aria-label="Previous photo here"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg></button>
+              <span class="trip-counter"></span>
+              <button type="button" aria-label="Next photo here"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg></button>
+            </div>
+          </div>
+          <div class="airmail-footer" aria-hidden="true"><span class="trip-coords"></span></div>
+          <span class="sr-only trip-message" role="status"></span>
+        </article>
       </div>
+      <nav class="trip-rail" aria-label="Browse all places">
+        <button type="button" aria-label="Previous place"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg></button>
+        <div class="place-strip"></div>
+        <button type="button" aria-label="Next place"><svg class="icon" aria-hidden="true"><use href="#i-trail"/></svg></button>
+      </nav>
     </section>
 
     <div class="return-path" hidden>
@@ -216,14 +281,14 @@
     </aside>
 
     <a class="profile-scroll" href="#about">
-      <span>Scroll to profile</span>
+      <span><span class="scroll-directive">Scroll to </span>profile</span>
       <svg aria-hidden="true" viewBox="0 0 16 10" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h3v2h2v2h2v2h2V4h2V2h2V0h3v3h-2v2h-2v2h-2v2H6V7H4V5H2V3H0z"/></svg>
     </a>
   </section>
 
   <header class="site-header">
     <div class="header-inner wrap">
-      <a href="#top" class="wordmark" aria-label="Siwei Chen, back to top">
+      <a href="#about" class="wordmark" aria-label="Siwei Chen, back to profile">
         <img src="./assets/icons/sc.svg" width="56" height="28" alt="" />
       </a>
       <nav id="sections" class="section-nav" aria-label="Page sections">
@@ -466,6 +531,7 @@
         <div class="gallery-toolbar">
           <h3>Snapshots</h3>
           <div class="gallery-actions">
+            <a href="#photos" data-scene="photos">Map <span aria-hidden="true">↗</span></a>
             <span class="gallery-count" aria-live="polite">Loading</span>
             <button class="gallery-control gallery-previous" type="button" aria-label="Previous photo" title="Previous photo" hidden><img src="./assets/icons/arrow-right.svg" alt="" /></button>
             <button class="gallery-control gallery-next" type="button" aria-label="Next photo" title="Next photo" hidden><img src="./assets/icons/arrow-right.svg" alt="" /></button>
@@ -485,9 +551,29 @@
 
     <footer class="footer">
       <span>&copy; 2026 Siwei Chen &middot; Updated December 2026</span>
-      <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      <a href="#about">Back to profile <span aria-hidden="true">&uarr;</span></a>
     </footer>
   </main>
+
+  <script>
+    // Insert the full map above the profile before the deferred animation starts.
+    // Explicit links and back/forward navigation keep their own scroll positions.
+    (() => {
+      const map = document.getElementById('map');
+      map.hidden = false;
+      if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+      // A late font or mobile menu resize must not pull the profile off its mark.
+      document.documentElement.style.overflowAnchor = 'none';
+      history.scrollRestoration = 'manual';
+      window.addEventListener('pageshow', () => {
+        requestAnimationFrame(() => {
+          history.scrollRestoration = 'auto';
+          document.documentElement.style.removeProperty('overflow-anchor');
+        });
+      }, { once: true });
+      window.scrollTo({ top: map.offsetHeight, behavior: 'instant' });
+    })();
+  </script>
 
   <dialog class="detail-dialog figure-dialog" aria-labelledby="figure-title">
     <div class="dialog-heading">

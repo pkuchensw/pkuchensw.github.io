@@ -172,11 +172,11 @@
   function showPhoto(index) {
     if (!files.length) return;
     photo = (index + files.length) % files.length;
-    const url = './assets/pic/' + encodeURIComponent(files[photo]);
+    const { url, preview, caption, city } = window.tripAlbum.describe(files[photo]);
     const image = album.querySelector('img');
     album.hidden = false;
-    image.src = url;
-    image.alt = 'Siwei Chen’s photo album, photo ' + (photo + 1) + ' of ' + files.length;
+    image.src = preview;
+    image.alt = [caption, city].filter(Boolean).join(' · ') || 'Siwei Chen’s photo album, photo ' + (photo + 1) + ' of ' + files.length;
     album.querySelector('.snapshot').href = url;
     album.querySelector('.album-count').textContent = (photo + 1) + ' / ' + files.length;
   }

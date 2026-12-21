@@ -1,2 +1,10 @@
 .preview/
 texput.log
+
+# Keep camera originals local. Only the two generated WebP sizes are public.
+/assets/pic/*.jpg
+/assets/pic/*.jpeg
+/assets/pic/*.png
+/assets/pic/*.webp
+/assets/pic/*.avif
+/assets/pic/*.gif

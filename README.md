@@ -1,6 +1,6 @@
 # Siwei Chen’s homepage
 
-Open `index.html` directly or serve the repository root with GitHub Pages. The site needs no build step. Its fonts, artwork, paper figures and downloads are local. The first screen is an interactive map. Select a landmark, research area or paper to read a short note. Select it again or press Escape to close it. **Map stories** opens the [standalone page](./journey.html) with the current selection. Scroll down for the profile and publication list.
+Open `index.html` directly or serve the repository root with GitHub Pages. The site needs no build step. Its fonts, artwork, paper figures and downloads are local. The homepage opens at the profile and publications. Scroll up or select **Explore full map** for the [mountain panorama](./index.html#map). Select a landmark, research area or paper to read a short note. Select it again or press Escape to close it. **Map stories** opens the [standalone page](./journey.html) with the current selection.
 
 Select the trophy for **Honors**, the tent for **Outdoors** or the camera for **Trips & photos**. The **3D Campus** marker below QHFZ opens the school simulator. You can also swipe horizontally or use the left and right arrow keys when the focus is outside a map marker. Escape returns to the research map. The full landscape moves to the right of the profile as you scroll down on a wide screen. The smaller map in the profile provides the same links.
 
@@ -10,7 +10,7 @@ Select the trophy for **Honors**, the tent for **Outdoors** or the camera for **
 - Give each publication a stable ID and a `data-type` of `conference` or `preprint`. Keep the venue in sync with the corresponding file under `assets/citations/`. Use the same original method figure for the thumbnail and link. Set the image dimensions to the PNG's native dimensions and include descriptive alt text. Each figure opens in a zoomable dialog, or directly if JavaScript is disabled.
 - `styles.css` sets the page layout, light and dark palettes, artwork positions, and print styles. The legacy `style.css` is unused.
 - `script.js` handles homepage navigation, the Beijing clock, paper filters, figure zoom, the BRISK-DLM example, and the gallery. The hiker on the ridge tracks section links as readers scroll.
-- `panorama.js` and `panorama.css` connect the two photo views to the gallery and animate the map as the profile scrolls into view. Narrow screens and reduced-motion settings keep the profile in normal document flow.
+- `panorama.js` and `panorama.css` switch between the three cover scenes and animate the mountain as the profile scrolls into view. Narrow screens and reduced-motion settings keep the profile in normal document flow.
 - `mountain.js` draws the cover, profile and standalone maps. It places the school buildings on ridges, with PKU on the left shoulder and the highest peak clear. Edit `wide`, `compact` and `phone` to move a marker. Each entry in `trails` contains the endpoints and path segments for those layouts. The default illustration uses 900 × 500 coordinates. Small maps use a square illustration with more space between the ridges. The first connection to each paper defines its default parent for keyboard navigation. Other connections are highlighted alongside it.
 - Homepage notes are in `index.html` under `.map-note`. Each article’s `data-place` matches the corresponding pin and the full article ID in `journey.html`. Paper labels come from the publication venue on the homepage and from the corresponding article on the standalone page. Keep both venues in sync. Wide screens make room for a note beside the map. Portrait screens show the note underneath.
 - `journey.html` opens at QHFZ by default and links to [QHFZ Campus Explorer](https://pkuchensw.github.io/qhf-campus/). Training connects to DARTS, QLPO, COEVO and BRISK-DLM. RSI also connects to COEVO, and Inference connects to BRISK-DLM. Honors and Life & Photos stay available in the header. The album uses the same local snapshot as the homepage.
@@ -24,13 +24,21 @@ Select the trophy for **Honors**, the tent for **Outdoors** or the camera for **
 
 The gallery reads the bundled `assets/pic/photos.js` snapshot first. On the published site, it also checks the GitHub repository for photos in `assets/pic/`. Supported extensions include `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif`, and `.gif`. The gallery displays files in filename order and supports touch scrolling, arrow keys, and an enlarged view.
 
-**Trips & photos** shares the gallery's files and lightbox. It shows four photos per page. Choose a city to browse photos taken there. For new photos, a filename such as `Lijiang--Mountain light.jpg` sets the city and caption. Photos without a location appear under **All**. The four original photos have captions in `script.js`, keyed by their filename prefixes. The keys `mountains` and `frisbee` also identify the photos in **Outdoors**.
+Open [Trips & photos](./index.html#photos) with the camera on the mountain or the **Map** link in **Snapshots**. Drag the globe to rotate it. Select the highlighted outline or **China** to zoom in and filter the places, totals and thumbnails. **World** restores the global view. Pick a point, place name or thumbnail to see its postcard. Open the postcard to view large photos from that place. The full **Snapshots** gallery includes every file.
 
-Refresh the offline snapshot after adding local photos.
+### Adding a destination or a photo
+
+1. Put originals directly in `assets/pic/`. Name them after a place, for example `上海.jpg` and `上海2.jpg`. A suffix like `上海3--After sunset.jpg` adds a caption. Both the Chinese key and English name work.
+2. For a new place, add a row to `places` in `photo-library.js` with its key, English name, region, longitude, latitude and optional cover number. Places without images get hollow markers. Unknown names remain in **Snapshots**. Captions and the **Outdoors** photo assignments live in this file too.
+3. Points use representative coordinates for each city or region. The arcs show connections to Beijing. No image GPS data is used. The China filter includes locations with a region ending in `China`. Optional label positions go in `globe.js`. Use `callouts` for offsets relative to the globe diameter, and `regional` for fractional positions in China view. Places without permanent labels are still selectable from their dots and the strip.
+4. Run the commands below with Sharp installed before publishing new photos. The first makes upright WebP copies without camera metadata in `assets/pic/previews/` (up to 880 px) and `assets/pic/large/` (up to 2560 px). Camera originals stay local and are ignored by Git. The second refreshes the gallery snapshot and updates its version in both HTML files. Check that each photo has both sizes before pushing.
 
 ```powershell
+node tools/prepare-photo-previews.cjs
 .\tools\refresh-photo-snapshot.ps1
 ```
+
+To retire a photo, move the local source out of the album and remove both published copies before refreshing the snapshot. A fresh checkout can rebuild the snapshot from the published copies alone.
 
 ## Résumé
 
@@ -44,6 +52,9 @@ pdflatex -interaction=nonstopmode -halt-on-error '-output-directory=.preview' cv
 
 ## Asset sources
 
+- Representative city markers were cross-checked against [GMap's city coordinates](https://gmap.net/china-city-coordinates) and [Amap's Dunhuang entry](https://ditu.amap.com/place/B03A90HUKX).
+
+- `assets/art/atlas.js` contains simplified [Natural Earth land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson) and [DataV GeoAtlas](https://datav.aliyun.com/portal/school/atlas/area_selector) geography for the offline travel globe. To rebuild it, run `node tools/build-travel-map.cjs ne_50m_land.geojson 100000.json 100000_full.json` using the land file, the [China outline](https://geo.datav.aliyun.com/areas_v3/bound/100000.json) and the [province polygons](https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json). Refresh the atlas script version in `index.html` after rebuilding.
 - Day and night mountain landscapes generated with OpenAI ImageGen. All six publication entries display the original paper figures from `assets/*-method.png`.
 - [Geist Sans](https://github.com/vercel/geist-font) from [Fontsource](https://fontsource.org/fonts/geist), Latin variable subset. The SIL Open Font License is included in `assets/fonts/OFL.txt`.
 - COEVO paper and metadata: https://arxiv.org/abs/2609.33398
